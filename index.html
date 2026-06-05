@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User Form</title>
+</head>
+<body>
+
+    <h2>User Registration Form</h2>
+
+    <form id="userForm">
+
+        <label>Name:</label><br>
+        <input type="text" id="name"><br><br>
+
+        <label>Age:</label><br>
+        <input type="number" id="age"><br><br>
+
+        <label>Gender:</label><br>
+        <input type="radio" name="gender" value="Male"> Male
+        <input type="radio" name="gender" value="Female"> Female
+        <input type="radio" name="gender" value="Other"> Other
+        <br><br>
+
+        <label>Country:</label><br>
+        <select id="country">
+            <option value="">Select Country</option>
+            <option value="India">India</option>
+            <option value="USA">USA</option>
+            <option value="Japan">Japan</option>
+            <option value="China">China</option>
+        </select>
+        <br><br>
+
+        <label>Technological Stack:</label><br>
+
+        <input type="checkbox" value="HTML" class="tech"> HTML<br>
+        <input type="checkbox" value="CSS" class="tech"> CSS<br>
+        <input type="checkbox" value="JS" class="tech"> JS<br>
+        <input type="checkbox" value="React" class="tech"> React<br>
+        <input type="checkbox" value="React Native" class="tech"> React Native<br>
+
+        <br>
+
+        <label>Address:</label><br>
+        <textarea id="address" rows="4" cols="40"></textarea>
+
+        <br><br>
+
+        <label>Telephone:</label><br>
+        <input type="tel" id="telephone">
+        <br><br>
+
+        <label>Email:</label><br>
+        <input type="email" id="email">
+        <br><br>
+
+        <button type="reset">Reset</button>
+        <button type="submit">Submit</button>
+
+    </form>
+
+    <br>
+
+    <div id="result"></div>
+
+<script>
+
+document.getElementById("userForm")
+.addEventListener("submit", function(event){
+
+    event.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const age = document.getElementById("age").value;
+    const country = document.getElementById("country").value;
+    const address = document.getElementById("address").value.trim();
+    const telephone = document.getElementById("telephone").value.trim();
+    const email = document.getElementById("email").value.trim();
+
+    const genderElement =
+        document.querySelector('input[name="gender"]:checked');
+
+    const techStack = [];
+
+    document.querySelectorAll(".tech:checked")
+        .forEach(item => techStack.push(item.value));
+
+    if(
+        name === "" ||
+        age === "" ||
+        !genderElement ||
+        country === "" ||
+        address === "" ||
+        telephone === "" ||
+        email === "" ||
+        techStack.length === 0
+    ){
+        alert("Please fill all fields");
+        return;
+    }
+
+    const agePattern = /^\d+$/;
+    const phonePattern = /^[0-9]{10}$/;
+    const emailPattern =
+        /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if(!agePattern.test(age)){
+        alert("Age must contain numbers only");
+        return;
+    }
+
+    if(!phonePattern.test(telephone)){
+        alert("Enter a valid 10 digit phone number");
+        return;
+    }
+
+    if(!emailPattern.test(email)){
+        alert("Enter a valid email address");
+        return;
+    }
+
+    const gender = genderElement.value;
+
+    document.getElementById("result").innerHTML = `
+        <h3>Submitted Data</h3>
+
+        <table border="1" cellpadding="8">
+            <tr>
+                <th>Field</th>
+                <th>Value</th>
+            </tr>
+
+            <tr>
+                <td>Name</td>
+                <td>${name}</td>
+            </tr>
+
+            <tr>
+                <td>Age</td>
+                <td>${age}</td>
+            </tr>
+
+            <tr>
+                <td>Gender</td>
+                <td>${gender}</td>
+            </tr>
+
+            <tr>
+                <td>Country</td>
+                <td>${country}</td>
+            </tr>
+
+            <tr>
+                <td>Technology Stack</td>
+                <td>${techStack.join(", ")}</td>
+            </tr>
+
+            <tr>
+                <td>Address</td>
+                <td>${address.replace(/\n/g,"<br>")}</td>
+            </tr>
+
+            <tr>
+                <td>Telephone</td>
+                <td>${telephone}</td>
+            </tr>
+
+            <tr>
+                <td>Email</td>
+                <td>${email}</td>
+            </tr>
+        </table>
+    `;
+});
+
+</script>
+
+</body>
+</html>
